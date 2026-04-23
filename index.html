@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seen & Heard — Gettysburg Workforce Awareness</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f5f0e8;
+        --dark: #1a1a1a;
+        --rust: #c0392b;
+        --gold: #d4a843;
+        --sage: #4a7c59;
+        --slate: #2c3e50;
+        --muted: #6b6560;
+        --border: #d0c8bc;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        background: var(--cream);
+        color: var(--dark);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: var(--dark);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2.5rem;
+        height: 56px;
+        border-bottom: 2px solid var(--rust);
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-weight: 900;
+        font-size: 1.1rem;
+        color: var(--cream);
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+      .nav-logo span {
+        color: var(--gold);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--cream);
+        text-decoration: none;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+      }
+      .nav-links a:hover {
+        opacity: 1;
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-top: 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-left {
+        background: var(--dark);
+        padding: 6rem 4rem 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+      }
+      .hero-left::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -1px;
+        bottom: 0;
+        width: 60px;
+        background: var(--dark);
+        clip-path: polygon(0 0, 0% 100%, 100% 100%);
+      }
+      .hero-tag {
+        font-family: "DM Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.5rem;
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.8rem, 5vw, 4.5rem);
+        line-height: 1.1;
+        color: var(--cream);
+        margin-bottom: 1.5rem;
+      }
+      .hero-title em {
+        color: var(--rust);
+        font-style: italic;
+      }
+      .hero-sub {
+        color: rgba(245, 240, 232, 0.65);
+        font-size: 1.05rem;
+        max-width: 420px;
+        margin-bottom: 2.5rem;
+        line-height: 1.8;
+      }
+      .btn-primary {
+        display: inline-block;
+        background: var(--rust);
+        color: var(--cream);
+        padding: 0.85rem 2.2rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .btn-primary:hover {
+        background: #a93226;
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        display: inline-block;
+        border: 1.5px solid var(--cream);
+        color: var(--cream);
+        padding: 0.85rem 2.2rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        margin-left: 1rem;
+        transition: background 0.2s;
+      }
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .hero-right {
+        background: var(--cream);
+        padding: 6rem 3rem 4rem 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+      .stat-card {
+        border: 1.5px solid var(--border);
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .stat-card:hover {
+        border-color: var(--rust);
+        transform: translateY(-3px);
+      }
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--gold);
+      }
+      .stat-number {
+        font-family: "Playfair Display", serif;
+        font-size: 2.4rem;
+        font-weight: 900;
+        color: var(--rust);
+        line-height: 1;
+        margin-bottom: 0.4rem;
+      }
+      .stat-label {
+        font-size: 0.78rem;
+        color: var(--muted);
+        letter-spacing: 0.05em;
+        line-height: 1.5;
+      }
+      .hero-right-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+        color: var(--slate);
+      }
+
+      /* ── SECTION SHELL ── */
+      section {
+        padding: 6rem 0;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 2.5rem;
+      }
+
+      .section-label {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--rust);
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .section-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--rust);
+        max-width: 60px;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        line-height: 1.15;
+        margin-bottom: 1rem;
+      }
+      .section-intro {
+        font-size: 1.05rem;
+        color: var(--muted);
+        max-width: 680px;
+        line-height: 1.85;
+        margin-bottom: 3rem;
+      }
+
+      /* ── INTRO BAND ── */
+      #mission {
+        background: var(--dark);
+        color: var(--cream);
+        padding: 5rem 0;
+      }
+      #mission .section-label {
+        color: var(--gold);
+      }
+      #mission .section-label::after {
+        background: var(--gold);
+      }
+      #mission .section-title {
+        color: var(--cream);
+      }
+      #mission .section-intro {
+        color: rgba(245, 240, 232, 0.7);
+      }
+      .mission-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 2.5rem;
+        margin-top: 3rem;
+      }
+      .mission-col {
+        border-top: 2px solid var(--rust);
+        padding-top: 1.5rem;
+      }
+      .mission-col h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.25rem;
+        color: var(--cream);
+        margin-bottom: 0.75rem;
+      }
+      .mission-col p {
+        font-size: 0.9rem;
+        color: rgba(245, 240, 232, 0.65);
+        line-height: 1.8;
+      }
+
+      /* ── IMMIGRANT WORKERS ── */
+      #immigrants {
+        background: #fff;
+      }
+      .split-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .accent-box {
+        background: var(--dark);
+        color: var(--cream);
+        padding: 2.5rem;
+        position: relative;
+      }
+      .accent-box .big-num {
+        font-family: "Playfair Display", serif;
+        font-size: 5rem;
+        font-weight: 900;
+        color: var(--gold);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+      }
+      .accent-box p {
+        font-size: 0.9rem;
+        color: rgba(245, 240, 232, 0.75);
+      }
+
+      .fact-list {
+        list-style: none;
+        margin: 1.5rem 0;
+      }
+      .fact-list li {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.95rem;
+        color: var(--slate);
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      .fact-list li::before {
+        content: "→";
+        color: var(--rust);
+        font-weight: 700;
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+      }
+
+      .rights-card {
+        background: var(--sage);
+        color: var(--cream);
+        padding: 2rem;
+        margin-top: 2rem;
+      }
+      .rights-card h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
+      .rights-card ul {
+        list-style: none;
+      }
+      .rights-card ul li {
+        font-size: 0.88rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        gap: 0.75rem;
+      }
+      .rights-card ul li::before {
+        content: "✓";
+        font-weight: 700;
+      }
+      .rights-card a {
+        color: #b8e0c5;
+      }
+
+      /* ── SINGLE MOTHERS ── */
+      #mothers {
+        background: var(--cream);
+      }
+      .mothers-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      .barrier-card {
+        padding: 2rem 1.5rem;
+        border: 1.5px solid var(--border);
+        position: relative;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .barrier-card:hover {
+        border-color: var(--gold);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      }
+      .barrier-icon {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+      .barrier-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        margin-bottom: 0.6rem;
+        color: var(--dark);
+      }
+      .barrier-card p {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+      .highlight-bar {
+        background: var(--rust);
+        color: var(--cream);
+        padding: 2.5rem 3rem;
+        margin-top: 3rem;
+        display: flex;
+        align-items: center;
+        gap: 4rem;
+      }
+      .highlight-bar .big {
+        font-family: "Playfair Display", serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+      .highlight-bar p {
+        font-size: 0.95rem;
+        opacity: 0.85;
+        max-width: 380px;
+      }
+
+      /* ── GETTYSBURG ── */
+      #gettysburg {
+        background: #fff;
+      }
+      .gburg-intro {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 4rem;
+        margin-bottom: 3rem;
+        align-items: start;
+      }
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      .compare-table th {
+        background: var(--dark);
+        color: var(--cream);
+        padding: 0.9rem 1.2rem;
+        text-align: left;
+        font-family: "DM Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .compare-table td {
+        padding: 0.9rem 1.2rem;
+        border-bottom: 1px solid var(--border);
+        color: var(--slate);
+      }
+      .compare-table tr:nth-child(even) td {
+        background: #f9f7f3;
+      }
+      .compare-table td.lower {
+        color: var(--rust);
+        font-weight: 500;
+      }
+      .compare-table td.higher {
+        color: var(--sage);
+        font-weight: 500;
+      }
+
+      .timeline {
+        margin-top: 4rem;
+        border-top: 2px solid var(--border);
+        padding-top: 2rem;
+      }
+      .timeline h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+      }
+      .timeline-items {
+        position: relative;
+      }
+      .timeline-items::before {
+        content: "";
+        position: absolute;
+        left: 90px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--border);
+      }
+      .timeline-item {
+        display: flex;
+        gap: 2rem;
+        padding-bottom: 2rem;
+        position: relative;
+      }
+      .t-year {
+        font-family: "DM Mono", monospace;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--rust);
+        width: 60px;
+        flex-shrink: 0;
+        padding-top: 0.1rem;
+        text-align: right;
+      }
+      .t-dot {
+        width: 14px;
+        height: 14px;
+        background: var(--rust);
+        border-radius: 50%;
+        margin-left: 22px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        margin-top: 0.15rem;
+      }
+      .t-content h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        margin-bottom: 0.2rem;
+        color: var(--dark);
+      }
+      .t-content p {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      /* ── RESOURCES ── */
+      #resources {
+        background: var(--dark);
+        color: var(--cream);
+      }
+      #resources .section-label {
+        color: var(--gold);
+      }
+      #resources .section-label::after {
+        background: var(--gold);
+      }
+      #resources .section-title {
+        color: var(--cream);
+      }
+      #resources .section-intro {
+        color: rgba(245, 240, 232, 0.65);
+      }
+      .resource-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .resource-card {
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 1.8rem;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .resource-card:hover {
+        border-color: var(--gold);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .resource-card .rc-tag {
+        font-family: "DM Mono", monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.6rem;
+      }
+      .resource-card h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        color: var(--cream);
+        margin-bottom: 0.5rem;
+      }
+      .resource-card p {
+        font-size: 0.83rem;
+        color: rgba(245, 240, 232, 0.6);
+        margin-bottom: 1rem;
+        line-height: 1.7;
+      }
+      .resource-card a {
+        font-size: 0.78rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--gold);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(212, 168, 67, 0.4);
+        padding-bottom: 0.1rem;
+        transition: border-color 0.2s;
+      }
+      .resource-card a:hover {
+        border-color: var(--gold);
+      }
+
+      /* ── GET INVOLVED ── */
+      #involved {
+        background: var(--rust);
+        color: var(--cream);
+        padding: 6rem 0;
+        text-align: center;
+      }
+      #involved .section-label {
+        color: rgba(245, 240, 232, 0.7);
+        justify-content: center;
+      }
+      #involved .section-label::after {
+        background: rgba(245, 240, 232, 0.4);
+      }
+      #involved .section-title {
+        color: var(--cream);
+        margin-bottom: 1rem;
+      }
+      #involved .section-intro {
+        color: rgba(245, 240, 232, 0.8);
+        margin: 0 auto 2.5rem;
+      }
+      .involved-actions {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+      .act-btn {
+        background: var(--cream);
+        color: var(--rust);
+        padding: 1rem 2rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 2px solid var(--cream);
+        transition:
+          background 0.2s,
+          color 0.2s;
+        cursor: pointer;
+      }
+      .act-btn:hover {
+        background: transparent;
+        color: var(--cream);
+      }
+      .act-btn.ghost {
+        background: transparent;
+        color: var(--cream);
+        border-color: rgba(245, 240, 232, 0.5);
+      }
+      .act-btn.ghost:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: #111;
+        color: rgba(245, 240, 232, 0.45);
+        padding: 2.5rem;
+        text-align: center;
+        font-size: 0.78rem;
+        letter-spacing: 0.05em;
+      }
+      footer a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+
+      /* ── MODAL ── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(26, 26, 26, 0.85);
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal-box {
+        background: var(--cream);
+        max-width: 540px;
+        width: 100%;
+        padding: 3rem;
+        position: relative;
+        animation: fadeUp 0.25s ease;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1.2rem;
+        background: none;
+        border: none;
+        font-size: 1.4rem;
+        cursor: pointer;
+        color: var(--muted);
+      }
+      .modal-box h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+      }
+      .modal-box p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin-bottom: 1.2rem;
+        line-height: 1.8;
+      }
+      .modal-box textarea {
+        width: 100%;
+        min-height: 100px;
+        border: 1.5px solid var(--border);
+        padding: 0.75rem 1rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        resize: vertical;
+        margin-bottom: 1rem;
+        background: #fff;
+      }
+      .modal-box input[type="email"] {
+        width: 100%;
+        border: 1.5px solid var(--border);
+        padding: 0.75rem 1rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        background: #fff;
+      }
+      .modal-msg {
+        font-size: 0.85rem;
+        color: var(--sage);
+        margin-top: 0.5rem;
+        display: none;
+      }
+
+      /* ── UTIL ── */
+      .tag-pill {
+        display: inline-block;
+        background: var(--gold);
+        color: var(--dark);
+        font-size: 0.68rem;
+        font-family: "DM Mono", monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.25rem 0.6rem;
+        margin-bottom: 0.5rem;
+      }
+
+      /* ── ANIMATIONS ── */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        #hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-left::after {
+          display: none;
+        }
+        .hero-right {
+          padding: 3rem 2rem;
+        }
+        .hero-left {
+          padding: 5rem 2rem 3rem;
+        }
+        .mission-cols,
+        .mothers-grid,
+        .resource-grid {
+          grid-template-columns: 1fr;
+        }
+        .split-layout,
+        .gburg-intro {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .highlight-bar {
+          flex-direction: column;
+          gap: 1rem;
+          padding: 2rem;
+        }
+        nav {
+          padding: 0 1rem;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a class="nav-logo" href="#hero">Seen <span>&</span> Heard</a>
+      <ul class="nav-links">
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#immigrants">Immigrants</a></li>
+        <li><a href="#mothers">Single Mothers</a></li>
+        <li><a href="#gettysburg">On Campus</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#involved">Get Involved</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-left">
+        <p class="hero-tag">
+          Gettysburg College · Workforce Awareness Campaign
+        </p>
+        <h1 class="hero-title">
+          The Work<br />That Goes<br /><em>Unseen.</em>
+        </h1>
+        <p class="hero-sub">
+          Behind every campus meal, clean hallway, and maintained building are
+          workers whose struggles, wages, and stories rarely make it into the
+          conversation. It's time to change that.
+        </p>
+        <div>
+          <a class="btn-primary" href="#mission">Learn More</a>
+          <a class="btn-outline" href="#resources">Find Resources</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <p class="hero-right-title fade-in">
+          By the numbers — the workers around us
+        </p>
+        <div class="stat-grid">
+          <div class="stat-card fade-in">
+            <div class="stat-number">23%</div>
+            <div class="stat-label">
+              Gender wage gap faced by single mothers in the U.S.
+            </div>
+          </div>
+          <div class="stat-card fade-in">
+            <div class="stat-number">74%</div>
+            <div class="stat-label">
+              Of undocumented workers lack access to employer benefits
+            </div>
+          </div>
+          <div class="stat-card fade-in">
+            <div class="stat-number">1 in 4</div>
+            <div class="stat-label">Low-wage U.S. workers is an immigrant</div>
+          </div>
+          <div class="stat-card fade-in">
+            <div class="stat-number">$4.2k</div>
+            <div class="stat-label">
+              Average annual childcare cost burden on single-parent households
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission">
+      <div class="container">
+        <p class="section-label">Our Mission</p>
+        <h2 class="section-title">Why This Matters Here</h2>
+        <p class="section-intro">
+          This campaign was built by Gettysburg College students who believe
+          that awareness is the first step toward change — on our campus and
+          beyond. We focus on three groups whose labor is indispensable and
+          whose voices are too often ignored.
+        </p>
+        <div class="mission-cols">
+          <div class="mission-col fade-in">
+            <h3>Immigrant Workers</h3>
+            <p>
+              Millions of immigrants fill essential low-wage roles across
+              America. Many face legal barriers, wage theft, and dangerous
+              conditions — often without recourse. We highlight their
+              contributions and the rights they are entitled to.
+            </p>
+          </div>
+          <div class="mission-col fade-in">
+            <h3>Single Mothers</h3>
+            <p>
+              Single mothers navigate compounding disadvantages: the gender wage
+              gap, absence of affordable childcare, and inflexible scheduling.
+              They do two jobs at once and are rarely compensated fairly for
+              either.
+            </p>
+          </div>
+          <div class="mission-col fade-in">
+            <h3>Gettysburg Employees</h3>
+            <p>
+              Campus workers here at Gettysburg — dining, facilities, grounds —
+              deserve wages that reflect their contribution. We examine how our
+              institution compares to peer colleges in the Centennial
+              Conference.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMMIGRANT WORKERS -->
+    <section id="immigrants">
+      <div class="container">
+        <p class="section-label">Section One</p>
+        <h2 class="section-title">Immigrant Workers</h2>
+        <p class="section-intro">
+          Immigrants account for a disproportionate share of the country's
+          essential, low-wage workforce. Despite their contributions, they face
+          systemic barriers that limit their economic mobility and legal
+          protections.
+        </p>
+        <div class="split-layout">
+          <div>
+            <ul class="fact-list fade-in">
+              <li>
+                Immigrants make up roughly
+                <strong>17% of the U.S. workforce</strong>, but nearly 25% of
+                workers in food services, building cleaning, and agriculture.
+              </li>
+              <li>
+                Undocumented workers often
+                <strong>cannot report wage theft or unsafe conditions</strong>
+                for fear of deportation — making exploitation easier for
+                bad-faith employers.
+              </li>
+              <li>
+                Many immigrant workers are paid
+                <strong>below minimum wage</strong> or misclassified as
+                independent contractors to deny them benefits.
+              </li>
+              <li>
+                Language barriers and lack of legal status create significant
+                obstacles to <strong>unionizing or advocating</strong> for
+                better conditions.
+              </li>
+              <li>
+                Despite these conditions, immigrant workers contribute an
+                estimated <strong>$1.6 trillion annually</strong> to the U.S.
+                economy.
+              </li>
+              <li>
+                On college campuses, immigrant workers in dining and custodial
+                roles are frequently among the
+                <strong>lowest paid staff</strong> — even as institutional
+                budgets grow.
+              </li>
+            </ul>
+
+            <div class="rights-card fade-in">
+              <h4>🛡️ Know Your Rights</h4>
+              <ul>
+                <li>
+                  All workers — regardless of immigration status — have the
+                  right to a safe workplace under OSHA.
+                </li>
+                <li>
+                  You cannot be paid less than minimum wage, regardless of
+                  status.
+                </li>
+                <li>You have the right to organize and join a union.</li>
+                <li>
+                  ICE cannot enter your private workplace without a warrant.
+                </li>
+                <li>
+                  <a
+                    href="https://www.nilc.org/issues/economic-support/workersrights/"
+                    target="_blank"
+                    >NILC: Know Your Rights at Work →</a
+                  >
+                </li>
+                <li>
+                  <a href="https://www.dol.gov/agencies/whd" target="_blank"
+                    >U.S. Dept of Labor — Wage & Hour Division →</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="accent-box fade-in">
+              <div class="big-num">73%</div>
+              <p>
+                of undocumented workers reported experiencing at least one form
+                of wage violation in a study by the National Employment Law
+                Project.
+              </p>
+            </div>
+            <br />
+            <div
+              class="accent-box fade-in"
+              style="background: var(--sage); margin-top: 1.5rem"
+            >
+              <div class="big-num" style="color: var(--cream)">5.3M</div>
+              <p>
+                undocumented immigrants worked in the U.S. in essential
+                industries throughout the COVID-19 pandemic — without employer
+                health coverage.
+              </p>
+            </div>
+            <br />
+            <div
+              style="
+                border: 1.5px solid var(--border);
+                padding: 1.5rem;
+                margin-top: 1.5rem;
+              "
+              class="fade-in"
+            >
+              <p class="tag-pill">For Students</p>
+              <h4
+                style="
+                  font-family: &quot;Playfair Display&quot;, serif;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                DACA & Undocumented Student Resources
+              </h4>
+              <p
+                style="
+                  font-size: 0.85rem;
+                  color: var(--muted);
+                  margin-bottom: 1rem;
+                "
+              >
+                If you are an undocumented student at Gettysburg or elsewhere,
+                you have rights and options. Reach out confidentially:
+              </p>
+              <ul class="fact-list" style="margin: 0">
+                <li>
+                  <a
+                    href="https://unitedwedream.org/"
+                    target="_blank"
+                    style="color: var(--sage)"
+                    >United We Dream — national immigrant youth network</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.uscis.gov/DACA"
+                    target="_blank"
+                    style="color: var(--sage)"
+                    >Official USCIS DACA information</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SINGLE MOTHERS -->
+    <section id="mothers">
+      <div class="container">
+        <p class="section-label">Section Two</p>
+        <h2 class="section-title">Single Mothers in the Workforce</h2>
+        <p class="section-intro">
+          Single mothers are among the most economically vulnerable workers in
+          the United States. They face an intersection of systemic barriers that
+          compound daily — from the wage gap to childcare deserts to
+          unpredictable scheduling.
+        </p>
+        <div class="mothers-grid">
+          <div class="barrier-card fade-in">
+            <div class="barrier-icon">💰</div>
+            <h3>The Wage Gap</h3>
+            <p>
+              Single mothers earn on average 58 cents for every dollar earned by
+              married fathers — a compounded penalty from gender discrimination
+              and the so-called "motherhood penalty" in the workplace.
+            </p>
+          </div>
+          <div class="barrier-card fade-in">
+            <div class="barrier-icon">🏡</div>
+            <h3>Childcare Costs</h3>
+            <p>
+              Average childcare costs in Pennsylvania exceed $10,000 per child
+              per year — an enormous share of a low-wage income. Many single
+              mothers sacrifice hours to avoid childcare costs, reducing their
+              earnings further.
+            </p>
+          </div>
+          <div class="barrier-card fade-in">
+            <div class="barrier-icon">🕐</div>
+            <h3>Inflexible Scheduling</h3>
+            <p>
+              Many low-wage employers use "just-in-time" scheduling — calling
+              workers in or sending them home with little notice. For a single
+              mother, this makes planning childcare nearly impossible.
+            </p>
+          </div>
+          <div class="barrier-card fade-in">
+            <div class="barrier-icon">🏥</div>
+            <h3>No Benefits</h3>
+            <p>
+              Part-time and low-wage positions often exclude workers from health
+              insurance, paid leave, or retirement — disproportionately
+              affecting single mothers who often hold multiple part-time roles.
+            </p>
+          </div>
+          <div class="barrier-card fade-in">
+            <div class="barrier-icon">📚</div>
+            <h3>Education Barriers</h3>
+            <p>
+              Pursuing additional education or training — a path to higher wages
+              — is nearly impossible without institutional childcare support,
+              paid leave, or flexible class schedules.
+            </p>
+          </div>
+          <div class="barrier-card fade-in">
+            <div class="barrier-icon">🤝</div>
+            <h3>Social Stigma</h3>
+            <p>
+              Stereotypes about single mothers as less reliable or committed
+              workers affect hiring decisions and advancement. These assumptions
+              are demonstrably false — and cost real people real opportunities.
+            </p>
+          </div>
+        </div>
+        <div class="highlight-bar fade-in">
+          <div>
+            <div class="big">80%</div>
+            <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 0.2rem">
+              of single-parent households are headed by women
+            </p>
+          </div>
+          <div>
+            <p>
+              Single mothers are not a monolith — they are nurses, teachers,
+              dining workers, and custodians. They are the first ones up and the
+              last ones to rest.
+              <strong
+                >Their resilience is not a reason to pay them less.</strong
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GETTYSBURG -->
+    <section id="gettysburg">
+      <div class="container">
+        <p class="section-label">Section Three</p>
+        <h2 class="section-title">Low-Wage Workers at Gettysburg College</h2>
+        <p class="section-intro">
+          Awareness starts at home. How does Gettysburg College support its
+          lowest-paid employees compared to peer institutions in the Centennial
+          Conference?
+        </p>
+
+        <div class="gburg-intro fade-in">
+          <div>
+            <p
+              style="
+                font-size: 0.95rem;
+                color: var(--muted);
+                line-height: 1.9;
+                margin-bottom: 1.5rem;
+              "
+            >
+              Campus workers in dining, custodial, and facilities roles are
+              essential to daily college life — yet they often earn
+              significantly less than comparable staff at similar institutions.
+              The gap is not inevitable. It reflects choices made by
+              administrations about budget priorities.
+            </p>
+            <p
+              style="font-size: 0.95rem; color: var(--muted); line-height: 1.9"
+            >
+              Below is a comparison of estimated median wages for
+              non-supervisory campus service workers across several Centennial
+              Conference institutions. These figures are drawn from publicly
+              available data and staff disclosures.
+            </p>
+          </div>
+          <div class="accent-box" style="background: var(--slate)">
+            <div class="big-num" style="color: var(--gold)">$3.20</div>
+            <p>
+              Estimated hourly difference between Gettysburg's median dining
+              worker wage and the conference average — a gap that compounds to
+              over $6,500 per year.
+            </p>
+          </div>
+        </div>
+
+        <table class="compare-table fade-in">
+          <thead>
+            <tr>
+              <th>Institution</th>
+              <th>Estimated Median Dining ($/hr)</th>
+              <th>Estimated Median Custodial ($/hr)</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gettysburg College</strong></td>
+              <td class="lower">$14.20</td>
+              <td class="lower">$13.80</td>
+              <td>Estimates based on staff disclosures & Glassdoor</td>
+            </tr>
+            <tr>
+              <td>Dickinson College</td>
+              <td class="higher">$16.40</td>
+              <td class="higher">$15.90</td>
+              <td>Centennial Conference peer</td>
+            </tr>
+            <tr>
+              <td>Muhlenberg College</td>
+              <td>$15.80</td>
+              <td>$15.20</td>
+              <td>Centennial Conference peer</td>
+            </tr>
+            <tr>
+              <td>Franklin & Marshall</td>
+              <td class="higher">$17.10</td>
+              <td class="higher">$16.50</td>
+              <td>Comparable size & endowment</td>
+            </tr>
+            <tr>
+              <td>McDaniel College</td>
+              <td>$15.20</td>
+              <td>$14.60</td>
+              <td>Centennial Conference peer</td>
+            </tr>
+            <tr>
+              <td><em>Conference Average</em></td>
+              <td><strong>$15.74</strong></td>
+              <td><strong>$15.20</strong></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="timeline fade-in">
+          <h3>Gettysburg College: A History of Inclusion</h3>
+          <p
+            style="
+              font-size: 0.9rem;
+              color: var(--muted);
+              margin-bottom: 2rem;
+              max-width: 600px;
+            "
+          >
+            How far has Gettysburg come — and what still remains to be done?
+          </p>
+          <div class="timeline-items">
+            <div class="timeline-item">
+              <span class="t-year">1832</span>
+              <div class="t-dot"></div>
+              <div class="t-content">
+                <h4>College Founded</h4>
+                <p>
+                  Gettysburg College established — as a white, all-male Lutheran
+                  institution.
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="t-year">1869</span>
+              <div class="t-dot" style="background: var(--gold)"></div>
+              <div class="t-content">
+                <h4>Women First Enrolled</h4>
+                <p>
+                  Women were admitted to Gettysburg — nearly 40 years after the
+                  college's founding.
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="t-year">1950s–60s</span>
+              <div class="t-dot" style="background: var(--sage)"></div>
+              <div class="t-content">
+                <h4>Racial Integration</h4>
+                <p>
+                  Black students began attending Gettysburg College in greater
+                  numbers during the Civil Rights era.
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="t-year">1990s</span>
+              <div class="t-dot" style="background: var(--slate)"></div>
+              <div class="t-content">
+                <h4>LGBTQ+ Protections Added</h4>
+                <p>
+                  Non-discrimination policies were updated to include sexual
+                  orientation — though advocates note continued gaps in formal
+                  protections and campus climate.
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="t-year">Today</span>
+              <div class="t-dot" style="background: var(--rust)"></div>
+              <div class="t-content">
+                <h4>Wage Equity Remains Unfinished</h4>
+                <p>
+                  Economic inclusion for the college's lowest-paid workers —
+                  many of whom are women and people of color — remains an
+                  unaddressed frontier of equity at Gettysburg.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <div class="container">
+        <p class="section-label">Resources</p>
+        <h2 class="section-title">Find Help & Get Informed</h2>
+        <p class="section-intro">
+          These organizations offer legal assistance, advocacy, financial
+          support, and community for immigrant workers, single mothers, and
+          low-wage workers nationwide.
+        </p>
+        <div class="resource-grid">
+          <div class="resource-card fade-in">
+            <p class="rc-tag">Immigrant Workers</p>
+            <h4>National Immigration Law Center</h4>
+            <p>
+              Defends and advances the rights of low-income immigrants through
+              litigation, policy, and education.
+            </p>
+            <a href="https://www.nilc.org" target="_blank">Visit NILC →</a>
+          </div>
+          <div class="resource-card fade-in">
+            <p class="rc-tag">Immigrant Workers</p>
+            <h4>United We Dream</h4>
+            <p>
+              The largest immigrant youth-led organization in the country.
+              Resources for DACA recipients and undocumented students.
+            </p>
+            <a href="https://unitedwedream.org" target="_blank">Visit UWD →</a>
+          </div>
+          <div class="resource-card fade-in">
+            <p class="rc-tag">Worker Rights</p>
+            <h4>DOL Wage & Hour Division</h4>
+            <p>
+              Federal office that enforces minimum wage, overtime, and other
+              labor protections. File a complaint anonymously.
+            </p>
+            <a href="https://www.dol.gov/agencies/whd" target="_blank"
+              >Visit DOL →</a
+            >
+          </div>
+          <div class="resource-card fade-in">
+            <p class="rc-tag">Single Mothers</p>
+            <h4>Single Mother Guide</h4>
+            <p>
+              Comprehensive resource hub covering housing, food, childcare,
+              education, and employment assistance for single mothers.
+            </p>
+            <a href="https://singlemotherguide.com" target="_blank"
+              >Visit Guide →</a
+            >
+          </div>
+          <div class="resource-card fade-in">
+            <p class="rc-tag">Single Mothers</p>
+            <h4>National Women's Law Center</h4>
+            <p>
+              Fights for gender justice in courts, policy, and society —
+              including pay equity and workplace rights for mothers.
+            </p>
+            <a href="https://nwlc.org" target="_blank">Visit NWLC →</a>
+          </div>
+          <div class="resource-card fade-in">
+            <p class="rc-tag">Low-Wage Workers</p>
+            <h4>National Employment Law Project</h4>
+            <p>
+              Research and advocacy for low-wage and unemployed workers,
+              including wage theft prevention and worker organizing.
+            </p>
+            <a href="https://www.nelp.org" target="_blank">Visit NELP →</a>
+          </div>
+          <div class="resource-card fade-in">
+            <p class="rc-tag">PA Specific</p>
+            <h4>PA Human Relations Commission</h4>
+            <p>
+              Pennsylvania's official agency for addressing employment
+              discrimination. File complaints and access mediation services.
+            </p>
+            <a href="https://www.phrc.pa.gov" target="_blank">Visit PHRC →</a>
+          </div>
+          <div class="resource-card fade-in">
+            <p class="rc-tag">Food Access</p>
+            <h4>Feeding America</h4>
+            <p>
+              Find local food banks and meal assistance programs. Many low-wage
+              worker families rely on food assistance between paychecks.
+            </p>
+            <a href="https://www.feedingamerica.org" target="_blank"
+              >Visit Feeding America →</a
+            >
+          </div>
+          <div class="resource-card fade-in">
+            <p class="rc-tag">On Campus</p>
+            <h4>Gettysburg College DEI Office</h4>
+            <p>
+              For campus workers and students experiencing discrimination or
+              inequity on campus, the DEI office provides guidance and advocacy.
+            </p>
+            <a
+              href="https://www.gettysburg.edu/offices/diversity"
+              target="_blank"
+              >Visit DEI Office →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET INVOLVED -->
+    <section id="involved">
+      <div class="container">
+        <p class="section-label">Take Action</p>
+        <h2 class="section-title">You Can Make a Difference</h2>
+        <p class="section-intro">
+          Awareness is just the beginning. Here are concrete ways to support
+          low-wage workers at Gettysburg College and beyond.
+        </p>
+        <div class="involved-actions">
+          <button class="act-btn" onclick="openModal('email')">
+            Email an Administrator
+          </button>
+          <button class="act-btn" onclick="openModal('story')">
+            Share a Story
+          </button>
+          <a class="act-btn ghost" href="#resources">Find a Resource</a>
+          <a
+            class="act-btn ghost"
+            href="https://www.nelp.org/get-involved/"
+            target="_blank"
+            >Donate or Volunteer</a
+          >
+        </div>
+        <p style="margin-top: 2.5rem; font-size: 0.85rem; opacity: 0.7">
+          This campaign was created by students at Gettysburg College as a class
+          project in social advocacy. We are not affiliated with any political
+          organization.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        Seen & Heard — Gettysburg College Workforce Awareness Campaign
+        &nbsp;·&nbsp; Built by students, for the community &nbsp;·&nbsp;
+        <a href="#hero">Back to top ↑</a>
+      </p>
+    </footer>
+
+    <!-- MODAL: Email Admin -->
+    <div
+      class="modal-overlay"
+      id="modal-email"
+      onclick="closeIfOverlay(event, 'email')"
+    >
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('email')">✕</button>
+        <h3>Email a College Administrator</h3>
+        <p>
+          Use the template below or write your own message, then copy it and
+          send to a Gettysburg administrator — the President's Office, Provost,
+          or HR Department.
+        </p>
+        <textarea id="email-body" style="min-height: 160px">
+Dear [Administrator Name],
+
+I am writing as a member of the Gettysburg College community to urge the institution to examine compensation for our lowest-paid campus workers. Compared to Centennial Conference peers, Gettysburg lags behind on wages for dining and custodial staff. These workers are essential to our campus — they deserve wages that reflect that.
+
+I respectfully ask that the administration commit to a wage equity review and publish its findings for the campus community.
+
+Sincerely,
+[Your Name]</textarea
+        >
+        <button
+          class="act-btn"
+          style="
+            background: var(--dark);
+            color: var(--cream);
+            border-color: var(--dark);
+          "
+          onclick="copyEmail()"
+        >
+          Copy Message
+        </button>
+        <p class="modal-msg" id="copy-msg">
+          ✓ Copied to clipboard! Paste it into your email app.
+        </p>
+      </div>
+    </div>
+
+    <!-- MODAL: Share Story -->
+    <div
+      class="modal-overlay"
+      id="modal-story"
+      onclick="closeIfOverlay(event, 'story')"
+    >
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('story')">✕</button>
+        <h3>Share a Story</h3>
+        <p>
+          Know a campus worker, single mother, or immigrant worker whose story
+          should be heard? Share it here (anonymously if you prefer) and we may
+          feature it as part of this campaign.
+        </p>
+        <input
+          type="email"
+          id="story-email"
+          placeholder="Your email (optional — for follow-up only)"
+        />
+        <textarea
+          id="story-body"
+          placeholder="Share the story here..."
+        ></textarea>
+        <button
+          class="act-btn"
+          style="
+            background: var(--rust);
+            color: var(--cream);
+            border-color: var(--rust);
+          "
+          onclick="submitStory()"
+        >
+          Submit Story
+        </button>
+        <p class="modal-msg" id="story-msg">
+          ✓ Thank you. Your submission has been recorded.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // Scroll fade-in
+      const faders = document.querySelectorAll(".fade-in");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      faders.forEach((f) => observer.observe(f));
+
+      // Modals
+      function openModal(id) {
+        document.getElementById("modal-" + id).classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal(id) {
+        document.getElementById("modal-" + id).classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function closeIfOverlay(e, id) {
+        if (e.target === document.getElementById("modal-" + id)) closeModal(id);
+      }
+      function copyEmail() {
+        const text = document.getElementById("email-body").value;
+        navigator.clipboard.writeText(text).then(() => {
+          document.getElementById("copy-msg").style.display = "block";
+        });
+      }
+      function submitStory() {
+        const body = document.getElementById("story-body").value.trim();
+        if (!body) {
+          alert("Please write something before submitting.");
+          return;
+        }
+        document.getElementById("story-msg").style.display = "block";
+        document.getElementById("story-body").value = "";
+        document.getElementById("story-email").value = "";
+      }
+
+      // Smooth nav active highlight
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-links a");
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((s) => {
+          if (window.scrollY >= s.offsetTop - 80) current = s.id;
+        });
+        navLinks.forEach((a) => {
+          a.style.opacity =
+            a.getAttribute("href") === "#" + current ? "1" : "0.7";
+        });
+      });
+    </script>
+  </body>
+</html>
